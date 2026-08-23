@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>晨间产业情报分析师 · Agent 展示</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --border: #2a2e3d;
+    --text: #e8eaf0;
+    --muted: #9aa0b0;
+    --accent: #4f8cff;
+    --green: #34d399;
+    --red: #f87171;
+    --amber: #fbbf24;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.7; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Hero ── */
+  .hero { padding: 80px 0 60px; text-align: center; background: radial-gradient(ellipse at top, #1a2440 0%, var(--bg) 60%); }
+  .hero .badge { display: inline-block; background: rgba(79,140,255,.15); color: var(--accent); border: 1px solid rgba(79,140,255,.3); padding: 4px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; font-weight: 700; margin-bottom: 12px; }
+  .hero .tagline { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto 32px; }
+  .hero .stats { display: flex; justify-content: center; gap: 48px; margin-top: 32px; }
+  .hero .stat { text-align: center; }
+  .hero .stat .num { font-size: 36px; font-weight: 700; color: var(--accent); }
+  .hero .stat .label { font-size: 13px; color: var(--muted); }
+  .btn { display: inline-block; background: var(--accent); color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 0 8px; transition: .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79,140,255,.3); }
+  .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+  /* ── Section ── */
+  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  section h2 { font-size: 28px; margin-bottom: 8px; }
+  section .sub { color: var(--muted); margin-bottom: 32px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: .2s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .card .icon { font-size: 28px; margin-bottom: 12px; }
+  .card h3 { font-size: 17px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 14px; }
+
+  /* ── Chat Demo ── */
+  .chat-wrap { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .chat-header { background: #232838; padding: 14px 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
+  .chat-header .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  .chat-header .name { font-weight: 600; font-size: 14px; }
+  .chat-header .demo-tag { margin-left: auto; font-size: 11px; color: var(--amber); border: 1px solid var(--amber); border-radius: 10px; padding: 2px 8px; }
+  .chat-body { padding: 20px; min-height: 320px; max-height: 420px; overflow-y: auto; }
+  .msg { margin-bottom: 16px; display: flex; }
+  .msg.user { justify-content: flex-end; }
+  .msg .bubble { max-width: 80%; padding: 10px 16px; border-radius: 12px; font-size: 14px; }
+  .msg.user .bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.bot .bubble { background: #232838; border-bottom-left-radius: 4px; }
+  .chat-suggest { padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--border); }
+  .suggest-btn { background: rgba(79,140,255,.1); border: 1px solid rgba(79,140,255,.3); color: var(--accent); padding: 6px 14px; border-radius: 16px; font-size: 12px; cursor: pointer; transition: .2s; }
+  .suggest-btn:hover { background: rgba(79,140,255,.25); }
+
+  /* ── Workflow ── */
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .flow-step { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 18px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .flow-step .arrow { color: var(--accent); }
+
+  /* ── Boundaries ── */
+  .boundary { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .boundary .ok { border-left: 3px solid var(--green); }
+  .boundary .no { border-left: 3px solid var(--red); }
+  .boundary li { margin: 8px 0 8px 18px; font-size: 14px; color: var(--muted); }
+
+  /* ── Report sample ── */
+  .report-sample { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; font-size: 13px; }
+  .report-sample pre { white-space: pre-wrap; color: var(--muted); font-family: inherit; }
+  .report-sample .hl { color: var(--accent); }
+  .report-sample .green { color: var(--green); }
+  .report-sample .red { color: var(--red); }
+
+  /* ── Footer ── */
+  footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 13px; }
+  .disclaimer { background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.2); border-radius: 8px; padding: 16px 20px; margin-top: 24px; font-size: 13px; color: var(--amber); }
+
+  @media (max-width: 700px) {
+    .hero h1 { font-size: 30px; }
+    .hero .stats { gap: 24px; }
+    .boundary { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<div class="hero">
+  <div class="container">
+    <span class="badge">🤖 AI Agent · 已运行验证</span>
+    <h1>晨间产业情报分析师</h1>
+    <p class="tagline">每天自动抓取知识星球 + 公众号 + 宏观数据，在开盘前生成一份带完整逻辑链的 AI 产业链日报，推送到飞书。</p>
+    <a href="#demo" class="btn">🎮 体验模拟对话</a>
+    <a href="#report" class="btn ghost">📊 查看日报样例</a>
+    <div class="stats">
+      <div class="stat"><div class="num">2h→10min</div><div class="label">人工耗时节省</div></div>
+      <div class="stat"><div class="num">35</div><div class="label">宏观数据点</div></div>
+      <div class="stat"><div class="num">60+</div><div class="label">每日星球资讯</div></div>
+      <div class="stat"><div class="num">8</div><div class="label">自动抓取公众号</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 功能 ═══════ -->
+<section id="features">
+  <div class="container">
+    <h2>它能做什么</h2>
+    <p class="sub">六大核心能力，覆盖「宏观 → 产业 → 个股」完整闭环</p>
+    <div class="grid">
+      <div class="card"><div class="icon">📊</div><h3>宏观环境解读</h3><p>35 个数据点（指数/汇率/商品/美债），给出总体结论 + 利好/利空指标，每个都带传导逻辑。</p></div>
+      <div class="card"><div class="icon">🌐</div><h3>知识星球抓取</h3><p>自动抓取 3 个产业星球最新主题（各约 20 条），含附件解析，多级降级容错。</p></div>
+      <div class="card"><div class="icon">📰</div><h3>公众号自动订阅</h3><p>8 个 AI 产业链公众号自动抓取，微信读书 OAuth，Cookie 自动续期，限流时自动兜底。</p></div>
+      <div class="card"><div class="icon">🎯</div><h3>自选股映射</h3><p>15 只自选股自动关联，按标的合并资讯，每条带利好/利空逻辑链。</p></div>
+      <div class="card"><div class="icon">🧠</div><h3>逻辑链分析</h3><p>每条要点「事实→推理→结论→影响标的」，多主题长文自动拆分不遗漏。</p></div>
+      <div class="card"><div class="icon">📲</div><h3>飞书推送</h3><p>开盘前（9:15）自动推送到飞书，硬时效保证；Cookie 到期提前 3 天预警。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 模拟对话 ═══════ -->
+<section id="demo">
+  <div class="container">
+    <h2>体验一下</h2>
+    <p class="sub">模拟对话（纯前端演示，非真实 AI 调用，不含任何真实数据接口）</p>
+    <div class="chat-wrap">
+      <div class="chat-header">
+        <span class="dot"></span>
+        <span class="name">晨间产业情报分析师</span>
+        <span class="demo-tag">DEMO 演示模式</span>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="msg bot"><div class="bubble">你好！我是晨间产业情报分析师 👋 你可以问我关于日报、宏观、存储板块等问题（演示模式，回答为预置内容）。</div></div>
+      </div>
+      <div class="chat-suggest" id="suggestBox">
+        <button class="suggest-btn" onclick="ask('今天的日报有什么要点？')">今天的日报有什么要点？</button>
+        <button class="suggest-btn" onclick="ask('宏观环境怎么看？')">宏观环境怎么看？</button>
+        <button class="suggest-btn" onclick="ask('存储板块有机会吗？')">存储板块有机会吗？</button>
+        <button class="suggest-btn" onclick="ask('光模块怎么看？')">光模块怎么看？</button>
+        <button class="suggest-btn" onclick="ask('你每天怎么工作？')">你每天怎么工作？</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 工作流程 ═══════ -->
+<section id="workflow">
+  <div class="container">
+    <h2>工作流程</h2>
+    <p class="sub">每天 08:30 自动触发，9:15 前完成推送</p>
+    <div class="flow">
+      <span class="flow-step">⏰ 08:30 触发</span><span class="arrow">→</span>
+      <span class="flow-step">📥 数据采集（宏观+星球+公众号）</span><span class="arrow">→</span>
+      <span class="flow-step">🧠 Agent 深度分析</span><span class="arrow">→</span>
+      <span class="flow-step">📄 生成日报</span><span class="arrow">→</span>
+      <span class="flow-step">📲 飞书推送</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 日报样例 ═══════ -->
+<section id="report">
+  <div class="container">
+    <h2>真实日报样例</h2>
+    <p class="sub">脱敏展示 · 2026-08-23 实际生成</p>
+    <div class="report-sample">
+<pre># AI产业链财经资讯日报 · 2026-08-23（02期）
+> 生成时间：2026-08-23｜数据：知识星球 60 条
+
+## 一、宏观环境总览
+**总体结论**：A股温和收涨、创业板领涨（+1.43%）；美股收涨、VIX 回落；
+美债 10Y 4.69% 高位仍是估值压制项…
+
+### 🟢 对 A股有利的指标
+1. 创业板指 +1.43% — 成长风格占优 → 利好高弹性科技硬件链
+2. VIX 15.14（-5.49%）— 外围风险偏好回暖
+
+### 🔴 对 A股利空指标
+1. 美债 10Y 4.69% — 无风险利率上行 → 贴现率抬升 → 成长股承压
+
+## 二、核心投资要点（事实→推理→结论→影响标的）
+### 1. 英伟达涨价 → AI 逻辑从「产能普涨」切换为「技术壁垒分化」
+- <span class="hl">事实</span>：英伟达涨价，成本压力下推…
+- <span class="hl">推理</span>：纯放量制造环节稀缺性消失…
+- <span class="hl">结论</span>：AI 二波行情呈 K 型分化
+- <span class="hl">影响</span>：利好 长鑫/兆易；利空 旭创/沪电
+
+### 2. 存储超级周期：涨价 + 原厂回购 + 长鑫放量
+- <span class="hl">事实</span>：大摩预测 Q3 DRAM 涨价 50%…
+- <span class="hl">影响</span>：长鑫科技(688825)、兆易创新(603986)
+
+## 三、自选股重点（按标的合并）
+### 中际旭创(300308)
+- <span class="green">🟢 利好</span>：CPO 量产带动光模块需求
+- <span class="red">🔴 利空</span>：传统可插拔或受替代冲击
+
+## 四、潜在机会（按公司分组）
+### 精智达 / 拓荆科技 / 华海清科…
+- 💡 存储测试设备国产替代加速
+- 🔍 关注：长鑫二期设备采购</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 能力边界 ═══════ -->
+<section id="boundary">
+  <div class="container">
+    <h2>能力边界</h2>
+    <p class="sub">诚实展示：它能做什么、不能做什么</p>
+    <div class="boundary">
+      <div class="card ok">
+        <h3>✅ 它能做到</h3>
+        <ul>
+          <li>资讯抓取与分类（星球/公众号/宏观）</li>
+          <li>事实→推理→结论的完整逻辑链</li>
+          <li>自选股自动映射与利好利空分析</li>
+          <li>潜在机会发现（按公司分组）</li>
+          <li>开盘前定时推送（9:15 硬时效）</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>❌ 它不做（红线）</h3>
+        <ul>
+          <li>不提供买卖建议（决策留给用户）</li>
+          <li>不代用户判断内容重要性</li>
+          <li>不编造数据（不确定标注「推测」）</li>
+          <li>不截断/改写星球原始内容</li>
+          <li>不暴露任何真实数据与接口</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 技术架构 ═══════ -->
+<section id="arch">
+  <div class="container">
+    <h2>技术架构</h2>
+    <p class="sub">数据层脚本 + 分析层 Agent 的双层设计</p>
+    <div class="flow">
+      <span class="flow-step">🌐 数据源（星球/公众号/宏观）</span><span class="arrow">→</span>
+      <span class="flow-step">🐍 Python 数据层</span><span class="arrow">→</span>
+      <span class="flow-step">🤖 Hermes Agent（读 SOUL.md）</span><span class="arrow">→</span>
+      <span class="flow-step">📄 Markdown 日报</span><span class="arrow">→</span>
+      <span class="flow-step">📲 飞书</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ Footer ═══════ -->
+<footer>
+  <div class="container">
+    <p>晨间产业情报分析师 · Agent 公开展示</p>
+    <div class="disclaimer">
+      ⚠️ <b>免责声明</b>：本页面为展示用途。所有内容（包括模拟对话与日报样例）均为预置演示数据，<b>不包含任何真实数据、API 密钥或接口</b>，访客无法通过本页面调用或访问任何真实系统。模拟对话由前端脚本按规则匹配预置回答，非真实 AI 服务。
+    </div>
+  </div>
+</footer>
+
+<script>
+const FAQ = {
+  "日报": "今天的日报包含：①宏观环境总览（利好/利空指标+传导逻辑）②核心投资要点（事实→推理→结论→影响标的）③自选股重点（按标的合并，利好/利空逻辑）④潜在机会（按公司分组）。全部由 Agent 自动生成，08:30 抓取、9:15 前推送。",
+  "宏观": "宏观解读示例：美债 10Y 4.69% 高位上行 → 无风险利率抬升 → 贴现率上升 → 压制高估值成长股；同时人民币汇率稳定、VIX 回落是利好面。每个指标都带传导逻辑，不罗列数字。",
+  "存储": "存储是当前 AI 最深的瓶颈线：大摩预测 Q3 成熟 DRAM 涨价 50%、Q4 再涨 10%；SK海力士 40 万亿韩元回购注销收紧供给；长鑫 DDR5 价格已与三星持平。利好标的：长鑫科技、兆易创新。",
+  "光模块": "当前主线是「CPO 量产 → 逻辑切换为技术壁垒分化」：传统可插拔光模块（旭创/新易盛）溢价收窄是利空面；但 1.6T 放量、NPO/CPO 布局是利好面。Agent 会同时呈现正反两面逻辑。",
+  "工作": "我的工作流：08:30 cron 触发 → 脚本抓宏观(35点)+星球(60条)+公众号(8个) → Agent 读 SOUL.md 岗位职责 → 深度分析 → 生成 Markdown 日报 → 推送飞书。全程约 10 分钟，你只需看日报。"
+};
+function ask(q) {
+  const body = document.getElementById('chatBody');
+  const userMsg = document.createElement('div');
+  userMsg.className = 'msg user';
+  userMsg.innerHTML = `<div class="bubble">${q}</div>`;
+  body.appendChild(userMsg);
+  // 匹配回答
+  let answer = "（演示模式：这个问题不在预置问答库中。真实 Agent 会结合当日数据深度分析。）";
+  for (const key of Object.keys(FAQ)) {
+    if (q.includes(key)) { answer = FAQ[key]; break; }
+  }
+  setTimeout(() => {
+    const botMsg = document.createElement('div');
+    botMsg.className = 'msg bot';
+    botMsg.innerHTML = `<div class="bubble">${answer}</div>`;
+    body.appendChild(botMsg);
+    body.scrollTop = body.scrollHeight;
+  }, 500);
+}
+</script>
+
+</body>
+</html>
